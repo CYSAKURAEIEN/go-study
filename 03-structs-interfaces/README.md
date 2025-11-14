@@ -1,29 +1,29 @@
-# Module 3: Structs & Interfaces - Go's OOP
+# 模块 3：Structs 与 Interfaces - Go 的 OOP
 
-Learn how Go approaches object-oriented programming without classes!
+学习 Go 如何在没有类的情况下实现面向对象编程！
 
-## Topics Covered
+## 涵盖的主题
 
-1. Structs (Go's "classes")
-2. Methods (value vs pointer receivers)
-3. Interfaces (implicit implementation)
-4. Composition over Inheritance
-5. Embedding
-6. Type Assertions and Type Switches
+1. Structs（Go 的"类"）
+2. 方法（值接收者 vs 指针接收者）
+3. Interfaces（隐式实现）
+4. 组合优于继承
+5. 嵌入
+6. 类型断言和类型 Switch
 
-## Paradigm Shift for Java Developers
+## Java 开发者的范式转变
 
-| Java Concept | Go Equivalent | Key Difference |
+| Java 概念 | Go 等价物 | 关键区别 |
 |--------------|---------------|----------------|
-| Class | Struct | No methods inside struct |
-| new MyClass() | MyStruct{} or &MyStruct{} | Explicit pointer choice |
-| Inheritance | Embedding | No "extends" keyword |
-| implements Interface | Implicit | No "implements" keyword! |
-| Abstract class | Interface | Interfaces define behavior only |
-| this | Receiver | Named receiver (not implicit) |
-| Public/Private | Capital/lowercase | By naming convention |
+| Class | Struct | 方法不在 struct 内部 |
+| new MyClass() | MyStruct{} 或 &MyStruct{} | 显式指针选择 |
+| Inheritance | Embedding | 没有 "extends" 关键字 |
+| implements Interface | Implicit | 没有 "implements" 关键字！ |
+| Abstract class | Interface | Interfaces 只定义行为 |
+| this | Receiver | 命名接收者（非隐式） |
+| Public/Private | Capital/lowercase | 通过命名约定 |
 
-## 1. Structs (Like Java Classes)
+## 1. Structs（类似 Java 类）
 
 ### Java
 ```java
@@ -64,11 +64,11 @@ p2 := &Person{Name: "Bob", Age: 30}  // pointer
 p3 := new(Person)  // zero values
 ```
 
-## 2. Methods
+## 2. 方法
 
-Methods are functions with receivers (like "this" in Java).
+方法是带接收者的函数（类似 Java 中的 "this"）。
 
-### Value Receiver
+### 值接收者
 ```go
 // Value receiver - receives a copy
 func (p Person) Greet() string {
@@ -81,7 +81,7 @@ func (p Person) HaveBirthday() {
 }
 ```
 
-### Pointer Receiver
+### 指针接收者
 ```go
 // Pointer receiver - can modify original
 func (p *Person) HaveBirthday() {
@@ -93,12 +93,12 @@ p := Person{Name: "Alice", Age: 25}
 p.HaveBirthday()  // Go calls (&p).HaveBirthday()
 ```
 
-**Rule of Thumb:**
-- Use pointer receivers when you need to modify the struct
-- Use pointer receivers for large structs (efficiency)
-- Be consistent - don't mix value and pointer receivers
+**经验法则：**
+- 当需要修改 struct 时使用指针接收者
+- 对于大型 struct 使用指针接收者（效率）
+- 保持一致性 - 不要混用值和指针接收者
 
-## 3. Interfaces (Implicit Implementation)
+## 3. Interfaces（隐式实现）
 
 ### Java
 ```java
@@ -134,9 +134,9 @@ var s Speaker = Dog{Name: "Buddy"}
 fmt.Println(s.Speak())
 ```
 
-**Key Point:** If a type has all the methods of an interface, it implements the interface automatically!
+**关键点：** 如果一个类型拥有接口的所有方法，它就自动实现了该接口！
 
-### Empty Interface
+### 空接口
 ```go
 // interface{} accepts ANY type (like Object in Java)
 var anything interface{}
@@ -148,11 +148,11 @@ anything = []int{1, 2, 3}
 var value any = "hello"
 ```
 
-## 4. Composition Over Inheritance
+## 4. 组合优于继承
 
-Go doesn't have inheritance. Use composition instead!
+Go 没有继承。改用组合！
 
-### Java Inheritance
+### Java 继承
 ```java
 public class Animal {
     public void eat() { }
@@ -163,7 +163,7 @@ public class Dog extends Animal {
 }
 ```
 
-### Go Composition
+### Go 组合
 ```go
 // Base "class"
 type Animal struct {
@@ -193,9 +193,9 @@ dog.Animal.Eat()
 dog.Bark()
 ```
 
-## 5. Embedding (Promotion)
+## 5. Embedding（提升）
 
-Embedding allows field/method promotion (similar to inheritance).
+嵌入允许字段/方法提升（类似继承）。
 
 ```go
 // Embedded struct (anonymous field)
@@ -217,12 +217,12 @@ dog.Eat()  // Animal's method promoted to Dog!
 dog.Bark()
 ```
 
-**Embedding Rules:**
-- Embedded fields are promoted to the outer struct
-- Can override promoted methods
-- Not true inheritance - just convenience
+**嵌入规则：**
+- 嵌入字段被提升到外部 struct
+- 可以重写提升的方法
+- 不是真正的继承 - 只是便利性
 
-## 6. Interface Composition
+## 6. Interface 组合
 
 ```go
 // Small interfaces are idiomatic
@@ -243,9 +243,9 @@ type ReadWriter interface {
 // Any type with Read() and Write() implements ReadWriter
 ```
 
-## 7. Type Assertions and Type Switches
+## 7. 类型断言和类型 Switch
 
-### Type Assertion
+### 类型断言
 ```go
 var i interface{} = "hello"
 
@@ -262,7 +262,7 @@ if ok {
 }
 ```
 
-### Type Switch
+### 类型 Switch
 ```go
 func describe(i interface{}) {
     switch v := i.(type) {
@@ -278,9 +278,9 @@ func describe(i interface{}) {
 }
 ```
 
-## Common Patterns
+## 常见模式
 
-### Interface for Testing (Like Java's Dependency Injection)
+### 用于测试的接口（类似 Java 的依赖注入）
 ```go
 // Interface for database
 type UserStore interface {
@@ -304,7 +304,7 @@ type UserService struct {
 }
 ```
 
-### Stringer Interface (Like toString() in Java)
+### Stringer Interface（类似 Java 中的 toString()）
 ```go
 type Stringer interface {
     String() string
@@ -323,25 +323,25 @@ p := Person{Name: "Alice", Age: 25}
 fmt.Println(p)  // Automatically calls String()
 ```
 
-## Key Takeaways for Java Developers
+## Java 开发者的关键要点
 
-1. **No Classes:** Structs + methods
-2. **No Inheritance:** Composition and embedding
-3. **Implicit Interfaces:** No "implements" keyword
-4. **Small Interfaces:** Prefer single-method interfaces
-5. **Value vs Pointer:** Choose receiver type carefully
-6. **Exported Names:** Capital = public, lowercase = private
-7. **No Constructors:** Use NewXxx() convention
+1. **没有类：** Structs + 方法
+2. **没有继承：** 组合和嵌入
+3. **隐式接口：** 没有 "implements" 关键字
+4. **小型接口：** 优先使用单方法接口
+5. **值 vs 指针：** 仔细选择接收者类型
+6. **导出名称：** Capital = 公共，lowercase = 私有
+7. **没有构造函数：** 使用 NewXxx() 约定
 
-## Best Practices
+## 最佳实践
 
-1. Accept interfaces, return structs
-2. Keep interfaces small (1-3 methods ideal)
-3. Define interfaces where they're used, not where they're implemented
-4. Use pointer receivers for methods that modify or for large structs
-5. Don't start with interfaces - add them when needed
+1. 接受接口，返回 struct
+2. 保持接口小型（1-3 个方法理想）
+3. 在使用接口的地方定义接口，而不是在实现的地方
+4. 对修改的方法或大型 struct 使用指针接收者
+5. 不要从接口开始 - 在需要时添加它们
 
-## Anti-Patterns
+## 反模式
 
 ```go
 // DON'T: Java-style getter/setter
@@ -370,4 +370,4 @@ type Reader interface {
 }
 ```
 
-Happy coding! This might feel strange coming from Java, but it's powerful and simple.
+祝编码愉快！从 Java 过来可能感觉很奇怪，但这很强大且简单。

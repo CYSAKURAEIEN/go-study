@@ -1,28 +1,28 @@
-# Module 5: Packages & Modules
+# 模块 5：Packages 与 Modules
 
-Learn Go's package system and dependency management.
+学习 Go 的包系统和依赖管理。
 
-## Topics
+## 主题
 
-1. Package basics
-2. Importing packages
-3. Go modules (go.mod)
-4. Package organization
-5. Internal packages
-6. Popular third-party packages
+1. 包基础
+2. 导入包
+3. Go modules（go.mod）
+4. 包组织
+5. Internal 包
+6. 流行的第三方包
 
-## Package Basics
+## 包基础
 
 ### Java vs Go
 
 | Java | Go |
 |------|-----|
 | `package com.example.app;` | `package app` |
-| One public class per file | Multiple types per file OK |
-| Directory must match package | Package name should match directory |
+| 每个文件一个公共类 | 每个文件多个类型可以 |
+| 目录必须匹配包 | 包名应匹配目录 |
 | import java.util.List | import "fmt" |
 
-### Creating a Package
+### 创建包
 
 ```go
 // File: mathutil/mathutil.go
@@ -41,12 +41,12 @@ func multiply(a, b int) int {
 
 ## Go Modules
 
-Initialize a module:
+初始化一个模块：
 ```bash
 go mod init github.com/username/project
 ```
 
-This creates `go.mod`:
+这会创建 `go.mod`：
 ```
 module github.com/username/project
 
@@ -57,7 +57,7 @@ require (
 )
 ```
 
-## Package Organization
+## 包组织
 
 ```
 myproject/
@@ -71,15 +71,15 @@ myproject/
     └── server/
 ```
 
-## Popular Packages
+## 流行的包
 
 - **HTTP Router:** `github.com/gorilla/mux`
-- **Database:** `github.com/lib/pq` (PostgreSQL)
+- **Database:** `github.com/lib/pq`（PostgreSQL）
 - **Testing:** `github.com/stretchr/testify`
-- **JSON:** Built-in `encoding/json`
-- **HTTP:** Built-in `net/http`
+- **JSON:** 内置 `encoding/json`
+- **HTTP:** 内置 `net/http`
 
-## Commands
+## 命令
 
 ```bash
 go get package@version    # Add dependency
