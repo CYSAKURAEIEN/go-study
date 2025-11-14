@@ -1,26 +1,26 @@
-# Module 4: Concurrency - Go's Superpower
+# 模块 4：并发 - Go 的超能力
 
-Learn goroutines and channels - Go's approach to concurrent programming!
+学习 goroutines 和 channels - Go 的并发编程方法！
 
-## Why Concurrency Matters
+## 为什么并发很重要
 
-Go's concurrency model is one of its best features. It's simpler and more powerful than Java's threads.
+Go 的并发模型是其最佳特性之一。它比 Java 的线程更简单、更强大。
 
 | Java | Go |
 |------|-----|
-| Threads (heavy) | Goroutines (lightweight) |
-| synchronized, locks | Channels (message passing) |
-| Thread pools | Go runtime manages goroutines |
-| Executor framework | Simple `go` keyword |
+| Threads（重量级） | Goroutines（轻量级） |
+| synchronized、locks | Channels（消息传递） |
+| Thread pools | Go 运行时管理 goroutines |
+| Executor framework | 简单的 `go` 关键字 |
 
-## Topics Covered
+## 涵盖的主题
 
-1. Goroutines (vs Java Threads)
-2. Channels (communication between goroutines)
-3. Channel Directions
-4. Select Statement
-5. Sync Package (Mutex, WaitGroup)
-6. Common Patterns
+1. Goroutines（vs Java Threads）
+2. Channels（goroutines 之间的通信）
+3. Channel 方向
+4. Select 语句
+5. Sync 包（Mutex、WaitGroup）
+6. 常见模式
 
 ## 1. Goroutines
 
@@ -52,11 +52,11 @@ go doWork()  // Run any function concurrently
 
 ## 2. Channels
 
-Channels are Go's way of communicating between goroutines.
+Channels 是 Go 在 goroutines 之间通信的方式。
 
-**Philosophy:** "Don't communicate by sharing memory; share memory by communicating"
+**哲学：** "不要通过共享内存来通信；通过通信来共享内存"
 
-### Basic Channel Operations
+### 基本 Channel 操作
 ```go
 // Create channel
 ch := make(chan int)
@@ -71,7 +71,7 @@ value := <-ch
 ch := make(chan int, 100)
 ```
 
-### Example: Worker Pattern
+### 示例：Worker 模式
 ```go
 func worker(jobs <-chan int, results chan<- int) {
     for job := range jobs {
@@ -101,7 +101,7 @@ func main() {
 }
 ```
 
-## 3. Channel Directions
+## 3. Channel 方向
 
 ```go
 // Send-only channel
@@ -121,9 +121,9 @@ func bothWays(ch chan int) {
 }
 ```
 
-## 4. Select Statement
+## 4. Select 语句
 
-Like switch for channels (similar to Java's Selector for NIO).
+类似 channels 的 switch（类似 Java 的 NIO Selector）。
 
 ```go
 select {
@@ -140,9 +140,9 @@ default:
 }
 ```
 
-## 5. Sync Package
+## 5. Sync 包
 
-### WaitGroup (like CountDownLatch in Java)
+### WaitGroup（类似 Java 中的 CountDownLatch）
 ```go
 var wg sync.WaitGroup
 
@@ -157,7 +157,7 @@ for i := 0; i < 5; i++ {
 wg.Wait()  // Wait for all goroutines
 ```
 
-### Mutex (like synchronized in Java)
+### Mutex（类似 Java 中的 synchronized）
 ```go
 var mu sync.Mutex
 var counter int
@@ -172,7 +172,7 @@ defer mu.Unlock()
 counter++
 ```
 
-### RWMutex (Read-Write Lock)
+### RWMutex（读写锁）
 ```go
 var rwmu sync.RWMutex
 
@@ -187,9 +187,9 @@ data = newValue
 rwmu.Unlock()
 ```
 
-## 6. Common Patterns
+## 6. 常见模式
 
-### Pipeline Pattern
+### Pipeline 模式
 ```go
 func generator(nums ...int) <-chan int {
     out := make(chan int)
@@ -219,7 +219,7 @@ for n := range square(generator(1, 2, 3, 4)) {
 }
 ```
 
-### Fan-Out, Fan-In Pattern
+### Fan-Out、Fan-In 模式
 ```go
 // Multiple workers (fan-out)
 // Combine results (fan-in)
@@ -271,16 +271,16 @@ func workerPool(jobs <-chan Job, workers int) <-chan Result {
 }
 ```
 
-## Best Practices
+## 最佳实践
 
-1. **Always handle goroutine termination** - use channels or context
-2. **Close channels from sender** - never from receiver
-3. **Use select with timeout** - avoid blocking forever
-4. **Prefer channels over mutexes** - for communication
-5. **Use mutexes for state** - for protecting shared state
-6. **WaitGroup for coordination** - waiting for multiple goroutines
+1. **始终处理 goroutine 终止** - 使用 channels 或 context
+2. **从发送方关闭 channel** - 永远不要从接收方关闭
+3. **使用带超时的 select** - 避免永久阻塞
+4. **优先使用 channels 而非 mutexes** - 用于通信
+5. **使用 mutexes 保护状态** - 用于保护共享状态
+6. **使用 WaitGroup 进行协调** - 等待多个 goroutines
 
-## Common Pitfalls
+## 常见陷阱
 
 ```go
 // BAD: Goroutine leak
@@ -315,13 +315,13 @@ for i := range someData {
 close(ch)
 ```
 
-## Key Takeaways
+## 关键要点
 
-1. **Goroutines are cheap** - create as many as needed
-2. **Channels for communication** - not shared memory
-3. **Select for multiplexing** - handle multiple channels
-4. **WaitGroup for synchronization** - wait for completion
-5. **Context for cancellation** - (covered in advanced topics)
-6. **Race detector** - `go run -race` catches race conditions
+1. **Goroutines 很便宜** - 按需创建
+2. **Channels 用于通信** - 而非共享内存
+3. **Select 用于多路复用** - 处理多个 channels
+4. **WaitGroup 用于同步** - 等待完成
+5. **Context 用于取消** -（在高级主题中介绍）
+6. **竞态检测器** - `go run -race` 捕获竞态条件
 
-This is Go's secret weapon. Master it!
+这是 Go 的秘密武器。掌握它！

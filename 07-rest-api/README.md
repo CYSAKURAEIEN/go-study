@@ -1,21 +1,21 @@
-# Module 7: REST API Project
+# 模块 7：REST API 项目
 
-Build a complete REST API to practice everything you've learned!
+构建一个完整的 REST API 来实践你所学的一切！
 
-## Project: Task Manager API
+## 项目：任务管理器 API
 
-A simple CRUD API for managing tasks.
+一个简单的 CRUD API，用于管理任务。
 
-## Features
+## 功能
 
-- Create, Read, Update, Delete tasks
-- JSON request/response
-- Proper error handling
-- In-memory storage (no database needed)
-- HTTP routing
-- Middleware (logging)
+- 创建、读取、更新、删除任务
+- JSON 请求/响应
+- 正确的错误处理
+- 内存存储（无需数据库）
+- HTTP 路由
+- 中间件（日志记录）
 
-## Endpoints
+## 端点
 
 ```
 GET    /tasks          - List all tasks
@@ -25,7 +25,7 @@ PUT    /tasks/:id      - Update task
 DELETE /tasks/:id      - Delete task
 ```
 
-## Task Structure
+## 任务结构
 
 ```json
 {
@@ -37,14 +37,14 @@ DELETE /tasks/:id      - Delete task
 }
 ```
 
-## Files
+## 文件
 
-- `main.go` - Entry point, routing
-- `handlers.go` - HTTP handlers
-- `models.go` - Data structures
-- `storage.go` - In-memory storage
+- `main.go` - 入口点，路由
+- `handlers.go` - HTTP 处理器
+- `models.go` - 数据结构
+- `storage.go` - 内存存储
 
-## Running
+## 运行
 
 ```bash
 cd 07-rest-api
@@ -56,23 +56,23 @@ curl -X POST http://localhost:8080/tasks \
   -d '{"title":"Buy milk","description":"From store"}'
 ```
 
-## Concepts Applied
+## 应用的概念
 
-1. **Structs** - Task model
-2. **Interfaces** - Storage interface
-3. **Methods** - HTTP handlers
-4. **Error Handling** - Proper error responses
-5. **JSON** - Encoding/decoding
-6. **HTTP** - net/http package
-7. **Concurrency** - Thread-safe storage with mutex
+1. **Structs** - Task 模型
+2. **Interfaces** - Storage 接口
+3. **Methods** - HTTP 处理器
+4. **Error Handling** - 正确的错误响应
+5. **JSON** - 编码/解码
+6. **HTTP** - net/http 包
+7. **Concurrency** - 使用 mutex 的线程安全存储
 
-## Extension Ideas
+## 扩展想法
 
-1. Add authentication
-2. Connect to PostgreSQL
-3. Add filtering and pagination
-4. Write tests for handlers
-5. Add Docker support
-6. Deploy to cloud
+1. 添加身份验证
+2. 连接到 PostgreSQL
+3. 添加过滤和分页
+4. 为处理器编写测试
+5. 添加 Docker 支持
+6. 部署到云端
 
-This is where it all comes together!
+一切都在这里汇集！

@@ -1,26 +1,26 @@
-# Module 2: Control Structures & Error Handling
+# 模块 2：控制结构与错误处理
 
-This module covers Go's control flow and its unique approach to error handling - no try-catch here!
+本模块涵盖 Go 的控制流及其独特的错误处理方法——这里没有 try-catch！
 
-## Topics Covered
+## 涵盖的主题
 
-1. If/Else Statements
-2. Switch Statements
-3. Loops (for is all you need!)
-4. Defer, Panic, and Recover
-5. Error Handling Patterns
+1. If/Else 语句
+2. Switch 语句
+3. 循环（for 就是你所需的一切！）
+4. Defer、Panic 和 Recover
+5. 错误处理模式
 
-## Key Differences from Java
+## 与 Java 的关键区别
 
-| Feature | Java | Go |
+| 特性 | Java | Go |
 |---------|------|-----|
-| Conditional | `if (condition)` | `if condition` (no parentheses!) |
-| While loop | `while`, `do-while` | Only `for` (used as while) |
+| 条件语句 | `if (condition)` | `if condition`（无需括号！） |
+| While 循环 | `while`、`do-while` | 只有 `for`（用作 while） |
 | Foreach | `for (T item : list)` | `for _, item := range list` |
-| Exception | `try-catch-finally` | Return error values |
-| Ternary | `condition ? a : b` | No ternary operator |
+| 异常 | `try-catch-finally` | 返回错误值 |
+| 三元运算符 | `condition ? a : b` | 无三元运算符 |
 
-## 1. If/Else Statements
+## 1. If/Else 语句
 
 ### Java
 ```java
@@ -51,9 +51,9 @@ if err := doSomething(); err != nil {
 // err is scoped to the if block
 ```
 
-**Key Feature:** If with initialization keeps variables scoped to the if block.
+**关键特性：** 带初始化的 if 语句将变量的作用域限定在 if 块内。
 
-## 2. Switch Statements
+## 2. Switch 语句
 
 ### Java
 ```java
@@ -104,16 +104,16 @@ default:
 }
 ```
 
-**Key Differences:**
-- No automatic fall-through (use `fallthrough` keyword if needed)
-- Can switch on any comparable type
-- Switch without condition is like if-else chain
+**关键区别：**
+- 默认不会自动穿透（如需要可使用 `fallthrough` 关键字）
+- 可以对任何可比较类型进行 switch
+- 无条件的 switch 就像 if-else 链
 
-## 3. Loops
+## 3. 循环
 
-Go has only `for` loops, but they're versatile!
+Go 只有 `for` 循环，但它们功能强大！
 
-### Traditional For Loop
+### 传统 For 循环
 ```go
 // Like Java's for loop
 for i := 0; i < 10; i++ {
@@ -121,7 +121,7 @@ for i := 0; i < 10; i++ {
 }
 ```
 
-### While-Style Loop
+### While 风格循环
 ```go
 // No "while" keyword - use for instead
 count := 0
@@ -131,7 +131,7 @@ for count < 5 {
 }
 ```
 
-### Infinite Loop
+### 无限循环
 ```go
 for {
     // Forever loop (like while(true))
@@ -139,7 +139,7 @@ for {
 }
 ```
 
-### Range Loop (Like Enhanced For)
+### Range 循环（类似增强 For）
 ```go
 // Iterate over slice
 fruits := []string{"apple", "banana", "cherry"}
@@ -164,7 +164,7 @@ for name, age := range ages {
 }
 ```
 
-### Loop Control
+### 循环控制
 ```go
 // break - exit loop
 for i := 0; i < 10; i++ {
@@ -192,9 +192,9 @@ for i := 0; i < 3; i++ {
 }
 ```
 
-## 4. Defer, Panic, and Recover
+## 4. Defer、Panic 和 Recover
 
-### Defer (Like Finally, but Better)
+### Defer（类似 Finally，但更好）
 
 ```go
 // Defer executes after function returns
@@ -218,7 +218,7 @@ func example() {
 }
 ```
 
-### Panic (Like Throwing Exception)
+### Panic（类似抛出异常）
 
 ```go
 // Use panic for unrecoverable errors
@@ -230,9 +230,9 @@ func divide(a, b int) int {
 }
 ```
 
-**Important:** Panic should be rare! Use error returns instead.
+**重要：** Panic 应该很少使用！应使用错误返回。
 
-### Recover (Like Catch)
+### Recover（类似 Catch）
 
 ```go
 func safeFunction() {
@@ -247,9 +247,9 @@ func safeFunction() {
 }
 ```
 
-## 5. Error Handling (The Go Way)
+## 5. 错误处理（Go 的方式）
 
-### Java Approach
+### Java 方法
 ```java
 try {
     File file = new File("data.txt");
@@ -261,7 +261,7 @@ try {
 }
 ```
 
-### Go Approach
+### Go 方法
 ```go
 // Errors are values - return them!
 file, err := os.Open("data.txt")
@@ -274,7 +274,7 @@ defer file.Close()
 // Use file
 ```
 
-### Creating Errors
+### 创建错误
 ```go
 import "errors"
 
@@ -295,7 +295,7 @@ func (e *ValidationError) Error() string {
 }
 ```
 
-### Error Handling Patterns
+### 错误处理模式
 
 ```go
 // 1. Check and return
@@ -338,9 +338,9 @@ func validateUser(user User) error {
 }
 ```
 
-## Common Patterns
+## 常见模式
 
-### Early Return Pattern
+### 早返回模式
 ```go
 func processRequest(req Request) error {
     // Validate inputs
@@ -361,7 +361,7 @@ func processRequest(req Request) error {
 }
 ```
 
-### Guard Clauses
+### 守卫子句
 ```go
 func divide(a, b float64) (float64, error) {
     // Guard clause
@@ -374,32 +374,32 @@ func divide(a, b float64) (float64, error) {
 }
 ```
 
-## Running Examples
+## 运行示例
 
 ```bash
 cd 02-control-structures
 go run main.go
 ```
 
-## Exercises
+## 练习
 
-Complete the exercises in `exercises.go` to practice:
-- Writing clean conditionals
-- Using switch effectively
-- Working with different loop styles
-- Proper error handling
+完成 `exercises.go` 中的练习以实践：
+- 编写清晰的条件语句
+- 有效使用 switch
+- 使用不同的循环样式
+- 正确的错误处理
 
-## Key Takeaways for Java Developers
+## Java 开发者的关键要点
 
-1. **No Parentheses in If:** `if x > 0 {` not `if (x > 0) {`
-2. **Switch Doesn't Fall Through:** No need for `break`
-3. **Only For Loops:** But they replace while, do-while, and foreach
-4. **Defer is Powerful:** Use it for cleanup, not just closing files
-5. **Errors Are Values:** No exceptions, return errors explicitly
-6. **Check Every Error:** The `if err != nil` pattern is idiomatic
-7. **No Try-Catch:** Use error returns and defer for cleanup
+1. **If 语句无需括号：** `if x > 0 {` 而不是 `if (x > 0) {`
+2. **Switch 不会穿透：** 无需 `break`
+3. **只有 For 循环：** 但它们可以替代 while、do-while 和 foreach
+4. **Defer 功能强大：** 用于清理，不仅仅是关闭文件
+5. **错误是值：** 没有异常，显式返回错误
+6. **检查每个错误：** `if err != nil` 模式是惯用的
+7. **没有 Try-Catch：** 使用错误返回和 defer 进行清理
 
-## Anti-Patterns to Avoid
+## 要避免的反模式
 
 ```go
 // DON'T: Ignore errors
@@ -426,4 +426,4 @@ func checkAge(age int) error {
 }
 ```
 
-Happy coding!
+祝编码愉快！

@@ -1,26 +1,26 @@
-# Module 6: Testing in Go
+# 模块 6：Go 中的测试
 
-Learn Go's built-in testing framework - simple yet powerful!
+学习 Go 的内置测试框架 - 简单而强大！
 
-## Why Go Testing is Great
+## 为什么 Go 测试很棒
 
-| Java (JUnit) | Go (testing package) |
+| Java（JUnit） | Go（testing 包） |
 |--------------|----------------------|
-| @Test annotation | func TestXxx(t *testing.T) |
+| @Test 注解 | func TestXxx(t *testing.T) |
 | assertEquals(...) | if got != want { t.Errorf(...) } |
-| @Before, @After | Setup in test function |
+| @Before、@After | 在测试函数中设置 |
 | maven test | go test |
 
-## Topics
+## 主题
 
-1. Writing Tests
-2. Table-Driven Tests
-3. Test Coverage
-4. Benchmarks
-5. Example Tests
-6. Test Helpers
+1. 编写测试
+2. 表驱动测试
+3. 测试覆盖率
+4. 基准测试
+5. 示例测试
+6. 测试辅助函数
 
-## 1. Basic Test
+## 1. 基本测试
 
 ```go
 // calculator.go
@@ -43,9 +43,9 @@ func TestAdd(t *testing.T) {
 }
 ```
 
-Run: `go test`
+运行：`go test`
 
-## 2. Table-Driven Tests (Idiomatic Go)
+## 2. 表驱动测试（惯用的 Go）
 
 ```go
 func TestAdd(t *testing.T) {
@@ -72,7 +72,7 @@ func TestAdd(t *testing.T) {
 }
 ```
 
-## 3. Test Coverage
+## 3. 测试覆盖率
 
 ```bash
 go test -cover                  # Show coverage percentage
@@ -80,7 +80,7 @@ go test -coverprofile=cover.out # Generate coverage file
 go tool cover -html=cover.out   # View in browser
 ```
 
-## 4. Benchmarks
+## 4. 基准测试
 
 ```go
 func BenchmarkAdd(b *testing.B) {
@@ -90,9 +90,9 @@ func BenchmarkAdd(b *testing.B) {
 }
 ```
 
-Run: `go test -bench=.`
+运行：`go test -bench=.`
 
-## 5. Example Tests (Documentation)
+## 5. 示例测试（文档）
 
 ```go
 func ExampleAdd() {
@@ -102,7 +102,7 @@ func ExampleAdd() {
 }
 ```
 
-## Testing Commands
+## 测试命令
 
 ```bash
 go test                    # Run tests
@@ -114,18 +114,18 @@ go test -bench=.           # Run benchmarks
 go test -race              # Check for race conditions
 ```
 
-## Best Practices
+## 最佳实践
 
-1. **File naming:** `xxx_test.go`
-2. **Function naming:** `TestXxx(t *testing.T)`
-3. **Use table-driven tests** - idiomatic Go
-4. **Test public API** - not implementation details
-5. **Use t.Helper()** for test helpers
-6. **Parallel tests:** `t.Parallel()` for independent tests
+1. **文件命名：** `xxx_test.go`
+2. **函数命名：** `TestXxx(t *testing.T)`
+3. **使用表驱动测试** - 惯用的 Go
+4. **测试公共 API** - 而非实现细节
+5. **使用 t.Helper()** 用于测试辅助函数
+6. **并行测试：** 对于独立测试使用 `t.Parallel()`
 
-## Common Patterns
+## 常见模式
 
-### Setup and Teardown
+### 设置和清理
 ```go
 func TestMain(m *testing.M) {
     // Setup
@@ -141,7 +141,7 @@ func TestMain(m *testing.M) {
 }
 ```
 
-### Test Helpers
+### 测试辅助函数
 ```go
 func assertEqual(t *testing.T, got, want int) {
     t.Helper()  // Marks as helper
@@ -151,4 +151,4 @@ func assertEqual(t *testing.T, got, want int) {
 }
 ```
 
-Simple and effective!
+简单而有效！
